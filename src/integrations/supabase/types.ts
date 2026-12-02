@@ -27,6 +27,7 @@ export type Database = {
           phone: string | null
           service_applying_for: string
         }
+        ComputedFields: never
         Insert: {
           already_tried: string
           annual_revenue: string
@@ -65,6 +66,7 @@ export type Database = {
           status: string
           stripe_session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           context?: string | null
           created_at?: string
@@ -104,6 +106,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -141,6 +144,7 @@ export type Database = {
           id: string
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           email: string
@@ -165,6 +169,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -198,6 +203,7 @@ export type Database = {
           stripe_session_id: string
           welcome_email_sent: boolean | null
         }
+        ComputedFields: never
         Insert: {
           amount_cents?: number | null
           created_at?: string
@@ -228,7 +234,7 @@ export type Database = {
         Row: {
           date_from: string | null
           date_to: string | null
-          details: Json
+          details: NonNullable<Json>
           error_count: number
           finished_at: string | null
           heartbeat_at: string
@@ -245,10 +251,11 @@ export type Database = {
           triggered_by: string
           verified: number
         }
+        ComputedFields: never
         Insert: {
           date_from?: string | null
           date_to?: string | null
-          details?: Json
+          details?: NonNullable<Json>
           error_count?: number
           finished_at?: string | null
           heartbeat_at?: string
@@ -268,7 +275,7 @@ export type Database = {
         Update: {
           date_from?: string | null
           date_to?: string | null
-          details?: Json
+          details?: NonNullable<Json>
           error_count?: number
           finished_at?: string | null
           heartbeat_at?: string
@@ -293,6 +300,7 @@ export type Database = {
           scheduled_import_enabled: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: boolean
           scheduled_import_enabled?: boolean
@@ -324,6 +332,7 @@ export type Database = {
           video_ref: string | null
           video_source: Database["public"]["Enums"]["video_source"]
         }
+        ComputedFields: never
         Insert: {
           class_type: Database["public"]["Enums"]["class_type"]
           cloudflare_video_id: string
@@ -369,6 +378,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -389,13 +399,16 @@ export type Database = {
     }
     Functions: {
       admin_get_last_sign_ins: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           last_sign_in_at: string
           user_id: string
         }[]
       }
-      get_stripe_webhook_signing_secret: { Args: never; Returns: string }
+      get_stripe_webhook_signing_secret: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
