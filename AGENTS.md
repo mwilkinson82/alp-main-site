@@ -7,3 +7,4 @@
 - Recording sync writes go through `recording_sync_runs` (one running row = lock, persisted counts); scheduled imports run only when `recording_sync_settings.scheduled_import_enabled` is true — makes runs auditable and lets imports be paused without touching cron.
 - All modes except scheduled require an admin session; scheduled requires admin or an exact private cron secret and never accepts the public key — the daily cron job stays active but is rejected (401) until that secret exists, and imports stay paused via `scheduled_import_enabled=false`.
 - Sync planning logic is pure and covered by `sync_test.ts` (`deno test supabase/functions/sync-recordings/sync_test.ts`); keep I/O in `drive.ts`/`index.ts`.
+- Enforce profile status changes in the database BEFORE UPDATE trigger, allowing only admins or calls without a user JWT; this prevents self-reactivation while preserving ordinary profile edits.
